@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Staff payments{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between mb-3">
+        <h1 class="h4 mb-0">All payments</h1>
+        <a class="btn btn-outline-primary" href="{% url 'staff_home' %}">Back</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm">
+            <thead>
+            <tr>
+                <th>When</th>
+                <th>Sender → Recipient</th>
+                <th>Debited</th>
+                <th>Credited</th>
+                <th>Captured FX ×</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for item in payments %}
+                <tr>
+                    <td class="small text-muted">{{ item.created_at }}</td>
+                    <td>{{ item.sender.username }} → {{ item.recipient.username }}</td>
+                    <td>{{ item.amount_sent }} {{ item.sender_currency }}</td>
+                    <td>{{ item.amount_received }} {{ item.recipient_currency }}</td>
+                    <td class="small">{{ item.fx_rate }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No movements recorded.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

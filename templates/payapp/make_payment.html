@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Send payment{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h1 class="h4 mb-3">Send payment</h1>
+            <p class="text-muted">Your currency: {{ wallet_currency }}</p>
+            {% if linked_request %}
+                <div class="alert alert-info">
+                    Satisfying {{ linked_request.requester.username }}’s request for {{ linked_request.amount }}
+                    {{ linked_request.currency }} via this form will close the obligation inside a single Django
+                    atomic transaction once funds are verified.
+                </div>
+            {% endif %}
+            <div class="card">
+                <div class="card-body">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {% if linked_request_id %}
+                            <input type="hidden" name="linked_request_id" value="{{ linked_request_id }}">
+                        {% endif %}
+                        {{ form|crispy }}
+                        <button class="btn btn-primary mt-3" type="submit">{% if linked_request %}Settle request{% else %}Send payment{% endif %}</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

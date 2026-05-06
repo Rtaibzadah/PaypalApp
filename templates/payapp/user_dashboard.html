@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1 class="h4">Dashboard</h1>
+    <p class="mb-2"><strong>Balance:</strong> {{ account.balance }} {{ account.currency }}</p>
+    <p class="mb-4"><strong>Pending requests for you:</strong> {{ pending_payment_requests_count }}</p>
+
+    <div class="mb-4">
+        <a class="btn btn-primary btn-sm" href="{% url 'make_payment' %}">Send payment</a>
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'request_payment' %}">Request payment</a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card mb-3">
+                <div class="card-header">Recent outgoing transfers</div>
+                <div class="list-group list-group-flush">
+                    {% for payment in recent_sent %}
+                        <div class="list-group-item d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="fw-semibold">{{ payment.recipient.username }}</div>
+                                <small class="text-muted">{{ payment.created_at }} · credited
+                                    {{ payment.amount_received }} {{ payment.recipient_currency }}</small>
+                            </div>
+                            <span>-{{ payment.amount_sent }} {{ payment.sender_currency }}</span>
+                        </div>
+                    {% empty %}
+                        <div class="list-group-item text-muted">No outbound payments recorded yet.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card mb-3">
+                <div class="card-header">Recent incoming transfers</div>
+                <div class="list-group list-group-flush">
+                    {% for payment in recent_received %}
+                        <div class="list-group-item d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="fw-semibold">{{ payment.sender.username }}</div>
+                                <small class="text-muted">{{ payment.created_at }} · sender debited
+                                    {{ payment.amount_sent }} {{ payment.sender_currency }}</small>
+                            </div>
+                            <span>+{{ payment.amount_received }} {{ payment.recipient_currency }}</span>
+                        </div>
+                    {% empty %}
+                        <div class="list-group-item text-muted">No inbound payments recorded yet.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Transactions{% endblock %}
+
+{% block content %}
+    <h1 class="h4 mb-3">Transactions</h1>
+
+    <div class="timeline">
+        {% for row in timeline %}
+            <article class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ row.headline }}</strong>
+                        <small class="text-muted">{{ row.stamp }}</small>
+                    </div>
+                    <p class="mb-0 mt-2 text-muted">{{ row.body }}</p>
+                </div>
+            </article>
+        {% empty %}
+            <div class="alert alert-info mb-0">No activity logged yet.</div>
+        {% endfor %}
+    </div>
+{% endblock %}

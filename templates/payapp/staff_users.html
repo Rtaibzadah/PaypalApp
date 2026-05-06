@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Staff accounts{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div><h1 class="h4 mb-0">All accounts</h1></div>
+        <a class="btn btn-outline-primary" href="{% url 'staff_home' %}">Back</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm">
+            <thead>
+            <tr>
+                <th>Username</th>
+                <th>Full name</th>
+                <th>Email</th>
+                <th>Staff?</th>
+                <th>Wallet</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for acct in accounts %}
+                <tr>
+                    <td class="fw-semibold">{{ acct.user.username }}</td>
+                    <td>{{ acct.user.get_full_name }}</td>
+                    <td>{{ acct.user.email }}</td>
+                    <td>
+                        {% if acct.user.is_staff %}
+                            <span class="badge text-bg-secondary">privileged</span>
+                        {% else %}
+                            <span class="badge text-bg-success">customer</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ acct.balance }} {{ acct.currency }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No accounts synced yet.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

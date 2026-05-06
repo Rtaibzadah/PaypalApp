@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Staff{% endblock %}
+
+{% block content %}
+    <h1 class="h4 mb-3">Staff dashboard</h1>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h2 class="h6">Customers</h2>
+                    <p class="h3">{{ customers }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h2 class="h6">Admins</h2>
+                    <p class="h3">{{ admins }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h2 class="h6">Payments</h2>
+                    <p class="h3">{{ payments }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
