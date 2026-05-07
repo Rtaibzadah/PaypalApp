@@ -1,5 +1,3 @@
-"""Data models for balances, ledger entries and in-app notifications."""
-
 from decimal import Decimal
 
 from django.conf import settings
@@ -8,8 +6,6 @@ from django.db import models
 
 
 class Account(models.Model):
-    """Exactly one pretend-money account per user."""
-
     GBP = "GBP"
     USD = "USD"
     EUR = "EUR"
@@ -38,9 +34,7 @@ class Account(models.Model):
     def __str__(self) -> str:
         return f"{self.user.username} ({self.currency} {self.balance})"
 
-
 class Payment(models.Model):
-    """Immediate pretend-money transfers between accounts."""
 
     sender = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -71,7 +65,6 @@ class Payment(models.Model):
 
 
 class PaymentRequest(models.Model):
-    """Asynchronous payment asks that the payer can fulfil or reject."""
 
     REQUESTED = "REQUESTED"
     PAID = "PAID"
@@ -113,8 +106,6 @@ class PaymentRequest(models.Model):
 
 
 class Notification(models.Model):
-    """Mailbox-style notifications surfaced in the HTML UI."""
-
     PAYMENT_RECEIVED = "payment_received"
     PAYMENT_REQUEST = "payment_request"
     PAYMENT_REQUEST_REJECTED = "payment_request_rejected"

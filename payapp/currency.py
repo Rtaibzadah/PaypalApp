@@ -1,11 +1,4 @@
-"""
-Static GBP-baseline FX rates used by the conversion REST service.
 
-All amounts convert via an intermediate GBP value.
-Baseline initial balance elsewhere is GBP 500 (£500).
-
-These numbers are illustrative pretended-money rates only (see spec.txt).
-"""
 
 from decimal import ROUND_HALF_EVEN, Decimal
 from typing import Iterable
@@ -61,11 +54,6 @@ def from_gbp(amount_gbp: Decimal, currency: str) -> Decimal:
 
 
 def convert_amount(amount_currency1: Decimal, currency1: str, currency2: str) -> tuple[Decimal, Decimal]:
-    """
-    Returns (fx_rate, value_currency2).
-
-    fx_rate is defined such that value_currency2 = amount_currency1 * fx_rate.
-    """
 
     currency1_n = normalize_currency(currency1)
     currency2_n = normalize_currency(currency2)

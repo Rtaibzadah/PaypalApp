@@ -1,5 +1,3 @@
-"""Authentication routes reachable under `/webapps2026/register/`."""
-
 from django.urls import path
 
 from register.views import StaffAwareLoginView, StaffAwareLogoutView, register

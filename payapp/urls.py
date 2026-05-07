@@ -1,5 +1,3 @@
-"""Expose every HTML route plus the mandated FX REST entrypoint under `/webapps2026/`."""
-
 from django.urls import include, path
 
 from payapp import views

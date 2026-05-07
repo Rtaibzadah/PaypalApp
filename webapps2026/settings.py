@@ -1,8 +1,3 @@
-"""
-Django settings for the webapps2026 online payment coursework project.
-
-Security-related settings tighten when DEBUG is disabled (production / HTTPS deployment).
-"""
 
 import os
 from pathlib import Path
@@ -17,7 +12,7 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() in ("1", "true", "yes")
 
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
 
-# Base URL of this application (used when the server calls its own REST conversion API).
+# Base URL 
 SERVICE_BASE_URL = os.environ.get("SERVICE_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 
 INSTALLED_APPS = [
@@ -29,6 +24,7 @@ INSTALLED_APPS = [
     "crispy_forms",
     "crispy_bootstrap5",
     "register.apps.RegisterConfig",
+    'django_extensions',
     "payapp.apps.PayappConfig",
 ]
 
@@ -68,13 +64,13 @@ DATABASES = {
         "NAME": BASE_DIR / "webapps.db",
     }
 }
-
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
+
 
 LANGUAGE_CODE = "en-gb"
 TIME_ZONE = "Europe/London"
@@ -94,7 +90,6 @@ LOGIN_URL = "/webapps2026/register/login/"
 LOGIN_REDIRECT_URL = "/webapps2026/"
 LOGOUT_REDIRECT_URL = "/webapps2026/register/login/"
 
-# Security defaults (HTTPS, cookies, redirection) tighten outside development.
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_HTTPONLY = True
@@ -119,14 +114,12 @@ CSRF_TRUSTED_ORIGINS = [
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-# When True, skip HTTP conversion calls (used by automated tests only).
 OFFLINE_CONVERSION_FALLBACK = os.environ.get("DJANGO_OFFLINE_CONVERSION_FALLBACK", "false").lower() in (
     "1",
     "true",
     "yes",
 )
 
-# Optional escape hatch when the loopback REST call fails (e.g., misconfigured SERVICE_BASE_URL).
 ALLOW_CONVERSION_HTTP_FALLBACK = os.environ.get(
     "DJANGO_ALLOW_CONVERSION_HTTP_FALLBACK",
     "",

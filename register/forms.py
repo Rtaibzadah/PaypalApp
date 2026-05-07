@@ -1,4 +1,3 @@
-"""User-facing registration utilising crispy-forms + Bootstrap."""
 
 from django import forms
 from django.contrib.auth import get_user_model

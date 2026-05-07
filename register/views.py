@@ -1,5 +1,3 @@
-"""Authentication views (registration, login, logout) without django.contrib.admin."""
-
 from decimal import Decimal
 
 from django.conf import settings

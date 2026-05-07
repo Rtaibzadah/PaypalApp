@@ -1,5 +1,3 @@
-"""Crispy-compatible forms for payer flows and administrator maintenance."""
-
 from decimal import Decimal
 
 from django import forms
@@ -14,7 +12,6 @@ User = get_user_model()
 
 
 class PaymentForm(forms.Form):
-    """Direct payment denominated in the signed-in payer's wallet currency."""
 
     recipient_email = forms.EmailField(label="Recipient email")
     amount = forms.DecimalField(
@@ -56,7 +53,6 @@ class PaymentForm(forms.Form):
 
 
 class PaymentRequestForm(forms.Form):
-    """Request that another registered user pays you."""
 
     payer_email = forms.EmailField(label="Payer email")
     amount = forms.DecimalField(
@@ -94,14 +90,11 @@ class PaymentRequestForm(forms.Form):
 
 
 class FulfillPaymentRequestForm(forms.Form):
-    """Optional confirmation when settling a pending request."""
 
     request_id = forms.IntegerField(widget=forms.HiddenInput())
 
 
 class StaffAdminCreationForm(forms.ModelForm):
-    """Create another staff member with a fresh £500-equivalent starter balance."""
-
     password1 = forms.CharField(widget=forms.PasswordInput, label="Password")
     password2 = forms.CharField(widget=forms.PasswordInput, label="Confirm password")
     currency = forms.ChoiceField(

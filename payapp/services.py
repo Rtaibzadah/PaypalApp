@@ -1,5 +1,3 @@
-"""Service helpers reachable from Django views."""
-
 import json
 import urllib.error
 import urllib.request
@@ -12,11 +10,6 @@ from payapp.currency import convert_amount
 
 
 def conversion_http_get(currency1: str, currency2: str, amount: Decimal) -> dict[str, str]:
-    """
-    Call the deployed conversion REST endpoint over HTTP.
-
-    Defined as required interaction between layers in spec.txt §4.5.
-    """
 
     amount_str = quote(str(Decimal(amount).quantize(Decimal("0.01"))), safe=".")
     url = (
@@ -53,8 +46,6 @@ def conversion_http_get(currency1: str, currency2: str, amount: Decimal) -> dict
 
 
 def convert_local(currency1: str, currency2: str, amount: Decimal) -> dict[str, str]:
-    """Local conversion fallback for environments where urllib cannot loop back (tests)."""
-
     rate, value = convert_amount(Decimal(amount), currency1, currency2)
     return {
         "currency1": currency1.upper(),
@@ -64,15 +55,7 @@ def convert_local(currency1: str, currency2: str, amount: Decimal) -> dict[str, 
         "value": value.quantize(Decimal("0.01")),
     }
 
-
 def convert_for_business_logic(currency1: str, currency2: str, amount: Decimal) -> dict[str, str]:
-    """
-    Business logic conversions must use HTTP in normal operation.
-
-    Falls back silently to deterministic local conversion only when Django is in offline test mode,
-    avoiding brittle external networking for automated checks.
-    """
-
     if getattr(settings, "OFFLINE_CONVERSION_FALLBACK", False):
         return convert_local(currency1, currency2, amount)
     try:
@@ -84,6 +67,4 @@ def convert_for_business_logic(currency1: str, currency2: str, amount: Decimal) 
 
 
 def baseline_initial_balance_in_currency(target_currency: str) -> Decimal:
-    """Initial balance is GBP 500 pretended-money, converted via the REST service semantics."""
-
     return convert_for_business_logic("GBP", target_currency, Decimal("500"))["value"]

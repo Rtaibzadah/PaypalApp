@@ -1,5 +1,3 @@
-"""HTTP views for payment workflows, dashboards, privileged staff screens and FX REST."""
-
 from __future__ import annotations
 
 import logging
@@ -50,11 +48,6 @@ def _conversion_payload(currency1: str, currency2: str, amount: Decimal) -> dict
 @xframe_options_deny
 @require_GET
 def conversion_api(request: HttpRequest, c1: str, c2: str, amount: str) -> HttpResponse:
-    """
-    GET-only FX endpoint mandated by coursework:
-
-    `/webapps2026/conversion/{currency1}/{currency2}/{amount_of_currency1}`
-    """
     try:
         amount_dec = Decimal(str(amount))
         if amount_dec <= Decimal("0"):
@@ -75,8 +68,6 @@ def home_redirect(request: HttpRequest) -> HttpResponse:
 
 
 def require_customer(view):
-    """Keep customer journeys separate from the administrator console."""
-
     @login_required
     @wraps(view)
     def _wrapped(request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
@@ -125,7 +116,6 @@ def notifications_list(request: HttpRequest) -> HttpResponse:
 
 @require_customer
 def transactions_list(request: HttpRequest) -> HttpResponse:
-    # intentionally straightforward, with normal loops and list appends
     actor = request.user
     timeline = []
     all_payments = Payment.objects.select_related("sender", "recipient").all()
@@ -171,8 +161,6 @@ def transactions_list(request: HttpRequest) -> HttpResponse:
 
 
 def _execute_direct_payment(sender: User, recipient: User, amount_sender_currency: Decimal) -> Payment:
-    """Volatile funds move inside one database transaction."""
-
     amount_sender_currency = amount_sender_currency.quantize(Decimal("0.01"))
     if amount_sender_currency <= Decimal("0"):
         raise ValueError("Amount invalid.")
@@ -228,8 +216,6 @@ def _execute_direct_payment(sender: User, recipient: User, amount_sender_currenc
 
 
 def _execute_request_settlement(payer: User, payment_request: PaymentRequest) -> Payment:
-    """Convert the demand (in the requester's currency) into a debit in the payer's wallet."""
-
     if payment_request.payer_id != payer.id:
         raise PermissionError("Only the targeted payer can settle this request.")
 
